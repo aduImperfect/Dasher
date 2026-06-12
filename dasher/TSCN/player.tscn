@@ -1,6 +1,31 @@
 [gd_scene format=3 uid="uid://b2lwn0n23x12c"]
 
+[ext_resource type="Texture2D" uid="uid://5j2kcv8y854e" path="res://Textures/PlayerCharacter.png" id="1_8okks"]
 [ext_resource type="Script" uid="uid://x85l7ag03aea" path="res://TSCN/player.gd" id="1_mc0db"]
+[ext_resource type="Script" uid="uid://c60qanlumn6rc" path="res://TSCN/input_buffer.gd" id="3_ljt5j"]
+[ext_resource type="Script" uid="uid://csvfyx0e6lc0b" path="res://TSCN/camera_mgr.gd" id="4_o83p0"]
 
 [node name="Node2D" type="Node2D" unique_id=1557780139]
+
+[node name="PlayerCharacter" type="Sprite2D" parent="." unique_id=59935435 node_paths=PackedStringArray("textEdit")]
+position = Vector2(394, 273)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_8okks")
 script = ExtResource("1_mc0db")
+textEdit = NodePath("../Text")
+
+[node name="Text" type="TextEdit" parent="." unique_id=326376476 node_paths=PackedStringArray("playerNode")]
+custom_minimum_size = Vector2(100, 600)
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.047058824, 0.011764706, 0.8745098, 1)
+theme_override_font_sizes/font_size = 20
+placeholder_text = "0"
+script = ExtResource("3_ljt5j")
+playerNode = NodePath("../PlayerCharacter")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=412220936 node_paths=PackedStringArray("playerNode")]
+script = ExtResource("4_o83p0")
+playerNode = NodePath("../PlayerCharacter")
