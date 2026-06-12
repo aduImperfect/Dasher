@@ -23,6 +23,9 @@ func _process(_delta: float) -> void:
 
 func _player_to_wall() -> void:
 
+	if playerNode.dashInProgress == true:
+		return
+
 	var xWallLower : bool = false
 	var xWallUpper : bool = false
 	var yWallLower : bool = false
