@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bc6rt2hll8upv"]
+
+[ext_resource type="Texture2D" uid="uid://rd0qsb0srn3p" path="res://Textures/Wall.png" id="1_ngvsy"]
+
+[node name="Wall" type="Node2D" unique_id=2051829590]
+
+[node name="Wall" type="Sprite2D" parent="." unique_id=739536134]
+scale = Vector2(0.05, 0.025)
+texture = ExtResource("1_ngvsy")

@@ -26,14 +26,27 @@ extends Node2D
 @export var dashComplete : bool = true
 @export var dashInProgress : bool = false
 
+@export var leftActionPressed : bool = false
+@export var rightActionPressed : bool = false
+@export var upActionPressed : bool = false
+@export var downActionPressed : bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	modulate = Color(1, 1, 1, 1)
+
 	position.x = startingPosX
 	position.y = startingPosY
 	startDashPosX = startingPosX
 	startDashPosY = startingPosY
 	finalDashPosX = startingPosX
 	finalDashPosY = startingPosY
+	dashComplete = true
+	dashInProgress = false
+	leftActionPressed = false
+	rightActionPressed = false
+	upActionPressed = false
+	downActionPressed = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -43,22 +56,31 @@ func _process(_delta: float) -> void:
 
 func _dash_player_input_check() -> void:
 
+	leftActionPressed = false
+	rightActionPressed = false
+	upActionPressed = false
+	downActionPressed = false
+
 	if dashesStack.size() == stackLimit:
 		return
 
 	if Input.is_action_just_pressed("ui_left"):
+		leftActionPressed = true
 		dashesStack.append(0)
 		textEdit.textArr.append("Left")
 
 	elif Input.is_action_just_pressed("ui_right"):
+		rightActionPressed = true
 		dashesStack.append(1)
 		textEdit.textArr.append("Right")
 
 	elif Input.is_action_just_pressed("ui_up"):
+		upActionPressed = true
 		dashesStack.append(2)
 		textEdit.textArr.append("Up")
 
 	elif Input.is_action_just_pressed("ui_down"):
+		downActionPressed = true
 		dashesStack.append(3)
 		textEdit.textArr.append("Down")
 
@@ -132,3 +154,7 @@ func _player_reset() -> void:
 	startDashPosY = startingPosY
 	finalDashPosX = startingPosX
 	finalDashPosY = startingPosY
+	leftActionPressed = false
+	rightActionPressed = false
+	upActionPressed = false
+	downActionPressed = false

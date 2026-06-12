@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var playerNode : Node2D
-@export var cameraLerpSpeed : float = 0.1
+@export var cameraLerpSpeed : float = 0.01
 
 @export var startCamFollowPosX : float = 0.0
 @export var startCamFollowPosY : float = 0.0
@@ -28,8 +28,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	
-	pass
+	_follow_final_position_set()
+	_follow_cam_action(_delta)
 
 func _follow_physics(_delta : float, _startPos : float, _endPos : float) -> float:
 	camLerpT += _delta * cameraLerpSpeed
